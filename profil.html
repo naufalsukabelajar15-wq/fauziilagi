@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Muhamad Naufal Fauzi Nugraha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Kiri */
+        .sidebar {
+            background: linear-gradient(135deg, #2c1810 0%, #5d4037 100%);
+            color: white;
+            padding: 40px 30px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .profile-title {
+            color: #d7ccc8;
+            font-size: 1em;
+            font-weight: 300;
+        }
+
+        .sidebar-section {
+            margin-bottom: 35px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-section p,
+        .sidebar-section ul {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #d7ccc8;
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section ul li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .sidebar-section ul li::before {
+            content: "☕";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 50px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #2c1810;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #5d4037;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-text {
+            color: #424242;
+            line-height: 1.8;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+        }
+
+        .company-name {
+            color: #5d4037;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fafafa;
+            border-left: 4px solid #5d4037;
+            border-radius: 5px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            color: #2c1810;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .company {
+            color: #5d4037;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .experience-description {
+            color: #616161;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .experience-description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .experience-description li {
+            margin-bottom: 8px;
+        }
+
+        /* Cabang Section */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .branch-card {
+            padding: 20px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #2c1810;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #5d4037;
+        }
+
+        .branch-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .branch-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c1810;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                padding: 30px 20px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+                font-size: 50px;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+            }
+
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Sidebar Kiri -->
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-photo">☕</div>
+                <h1 class="profile-name">Muhamad Naufal Fauzi Nugraha</h1>
+                <p class="profile-title">Founder & CEO</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Kontak</h3>
+                <p>📧 Email:<br>naufal@pallcoffee.com</p>
+                <p style="margin-top: 10px;">📱 Telepon:<br>+62 812-3456-7890</p>
+                <p style="margin-top: 10px;">📍 Lokasi:<br>Jakarta, Indonesia</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Keahlian</h3>
+                <ul>
+                    <li>Manajemen Bisnis</li>
+                    <li>Pengembangan Usaha</li>
+                    <li>Strategi Pemasaran</li>
+                    <li>Manajemen Operasional</li>
+                    <li>Industri F&B</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Bahasa</h3>
+                <ul>
+                    <li>Bahasa Indonesia (Native)</li>
+                    <li>English (Professional)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">👤 Profil</h2>
+                <p class="about-text">
+                    Seorang pengusaha yang bersemangat dan berdedikasi dalam mengembangkan industri kopi di Indonesia. 
+                    Dengan visi untuk menghadirkan pengalaman kopi terbaik, saya telah membangun dan mengembangkan 
+                    bisnis coffee shop dari satu outlet menjadi jaringan multi-cabang yang sukses.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💼 Pengalaman Profesional</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Founder & Chief Executive Officer</div>
+                            <div class="company">Pall Coffee</div>
+                        </div>
+                        <div style="color: #757575; font-weight: 500;">2019 - Sekarang</div>
+                    </div>
+                    <div class="experience-description">
+                        <p>Membangun dan memimpin <span class="company-name">Pall Coffee</span> dari awal hingga menjadi jaringan coffee shop dengan 5 cabang yang tersebar di berbagai lokasi strategis.</p>
+                        <ul>
+                            <li>Mengembangkan bisnis dari 1 outlet menjadi 5 cabang dalam beberapa tahun</li>
+                            <li>Menjual produk berkualitas tinggi termasuk biji kopi premium, mesin kopi profesional, dan perlengkapan kopi lainnya</li>
+                            <li>Membangun tim kerja yang solid dan profesional</li>
+                            <li>Menciptakan brand identity yang kuat di pasar kopi Indonesia</li>
+                            <li>Mengelola operasional multi-cabang dengan sistem yang efisien</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">☕ Beberapa Cabang Kami</h2>
+                <div class="branches-grid">
+                    <a href="C:\myweb\chat gpt.html" target="_blank" class="branch-card">
+                        <div class="branch-icon">🤖</div>
+                        <div class="branch-name">ChatGPT</div>
+                    </a>
+                    <a href="C:\myweb\gemini.html" target="_blank" class="branch-card">
+                        <div class="branch-icon">✨</div>
+                        <div class="branch-name">Gemini</div>
+                    </a>
+                    <a href="C:\myweb\claude2.html" target="_blank" class="branch-card">
+                        <div class="branch-icon">🧠</div>
+                        <div class="branch-name">Claude AI</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
